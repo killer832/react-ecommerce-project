@@ -1,5 +1,5 @@
 import {Header} from './Header'
-import './styles/OrderPage.css'
+import './styles/OrdersPage.css'
 export function OrdersPage() {
   return (
     <>
