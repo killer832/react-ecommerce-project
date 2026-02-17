@@ -1,11 +1,12 @@
-import {Header} from './Header'
+import { CheckoutPageHeader } from './CheckoutPageHeader'
 import './styles/checkout/checkout.css'
 export function CheckoutPage() {
   return (
     <>
-       <Header />
+      <title>Checkout</title>
+      <CheckoutPageHeader />
+      <div className="page-title">Review your order</div>
       <div className="checkout-page">
-        <div className="page-title">Review your order</div>
 
         <div className="checkout-grid">
           <div className="order-summary">

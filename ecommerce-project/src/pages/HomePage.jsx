@@ -1,9 +1,10 @@
-import {Header} from './Header'
+import { Header } from './Header'
 import './styles/Homepage.css'
 export function HomePage() {
   return (
     <>
-     <Header />
+      <title>Ecommerce Project</title>
+      <Header />
       <div className="home-page">
         <div className="products-grid">
           <div className="product-container">
