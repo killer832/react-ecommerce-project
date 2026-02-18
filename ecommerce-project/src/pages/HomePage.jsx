@@ -1,17 +1,10 @@
 import { Header } from './Header'
 import './styles/Homepage.css'
 import {HomePageProducts} from './HomePageProducts'
-import { useState, useEffect } from 'react';
-import axios from 'axios'
 
-export function HomePage() {
-  const [cart, setcart] = useState([]);
-    useEffect(()=>{
-    axios.get('/api/cart-items')
-    .then((response)=>{
-      setcart(response.data)
-    })
-  })
+
+export function HomePage({cart}) {
+
   return (
     <>
       <title>Ecommerce Project</title>
