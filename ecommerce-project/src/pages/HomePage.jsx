@@ -7,7 +7,7 @@ import axios from 'axios'
 export function HomePage() {
   const [cart, setcart] = useState([]);
     useEffect(()=>{
-    axios.get('http://localhost:3000 /api/cart-items')
+    axios.get('/api/cart-items')
     .then((response)=>{
       setcart(response.data)
     })
