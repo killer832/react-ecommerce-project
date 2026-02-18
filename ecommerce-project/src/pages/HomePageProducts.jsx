@@ -4,7 +4,7 @@ import { formatMoney } from '../utils/money';
 import axios from 'axios'
 
 export function HomePageProducts() {
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState([]); 
   useEffect(() => {
     axios.get('http://localhost:3000/api/products/')
       .then((response) => {

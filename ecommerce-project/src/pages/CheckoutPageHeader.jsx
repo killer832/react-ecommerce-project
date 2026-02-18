@@ -1,6 +1,7 @@
 import './styles/checkout/checkout-header.css'
 import { Link } from 'react-router'
 export function CheckoutPageHeader() {
+
   return (
     <>
       <div className="checkout-header">
