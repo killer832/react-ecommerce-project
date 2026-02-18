@@ -4,7 +4,6 @@ import { CheckoutPage } from './pages/CheckoutPage'
 import { OrdersPage } from './pages/OrderPage'
 import { TrackingPage } from './pages/TrackingPage'
 import { Routes, Route } from 'react-router'
-
 function App() {
 
 
