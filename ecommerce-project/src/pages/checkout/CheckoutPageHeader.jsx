@@ -1,7 +1,10 @@
 import '../styles/checkout/checkout-header.css'
 import { Link } from 'react-router'
-export function CheckoutPageHeader() {
-  
+export function CheckoutPageHeader({paymentSummary}) {
+   if (paymentSummary===null){
+    return;
+   }
+   
   return (
     <>
       <div className="checkout-header">
@@ -15,7 +18,7 @@ export function CheckoutPageHeader() {
 
           <div className="checkout-header-middle-section">
             Checkout (<Link className="return-to-home-link"
-               to="/">3 items</Link>)
+               to="/">{(paymentSummary.totalItems)} items</Link>)
           </div>
 
           <div className="checkout-header-right-section">

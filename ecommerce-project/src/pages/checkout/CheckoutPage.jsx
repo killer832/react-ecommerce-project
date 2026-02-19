@@ -27,7 +27,7 @@ export function CheckoutPage({ cart, loadCart }) {
   return (
     <>
       <title>Checkout</title>
-      <CheckoutPageHeader />
+      <CheckoutPageHeader paymentSummary={paymentSummary} />
       <div className="page-title">Review your order</div>
       <div className="checkout-page">
 
@@ -79,7 +79,7 @@ export function CheckoutPage({ cart, loadCart }) {
             })}
           </div>
           {paymentSummary && (
-            <PaymentSummaryPage paymentSummary={paymentSummary} />
+            <PaymentSummaryPage paymentSummary={paymentSummary} loadCart={loadCart} />
           )
           }
         </div>
