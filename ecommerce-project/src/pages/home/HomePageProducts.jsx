@@ -1,10 +1,11 @@
 
 // import { products } from '../../../ecommerce-project-main/data/products';
+// import { a } from 'react';
+import axios from 'axios';
 import { formatMoney } from '../../utils/money';
 
+export function HomePageProducts({ products, loadCart }) {
 
-export function HomePageProducts({products}) {
-  
   return (
     products.map((product) => {
       return (
@@ -52,7 +53,16 @@ export function HomePageProducts({products}) {
             Added
           </div>
 
-          <button className="add-to-cart-button button-primary">
+          <button
+            className="add-to-cart-button button-primary"
+            onClick={ async() => {
+              await axios.post('/api/cart-items', {
+                productId: product.id,
+                quantity: 1
+              })
+              await loadCart()
+            }}
+          >
             Add to Cart
           </button>
         </div>)

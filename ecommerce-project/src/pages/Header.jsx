@@ -1,10 +1,10 @@
 import './styles/header.css'
 import { Link } from 'react-router'
-export function Header({cart}) {
+export function Header({ cart, searchItems, handelkeyDown, onSearchClick, value }) {
 
   let totalQuantity = 0;
 
-  cart.forEach((cartItem)=>{
+  cart.forEach((cartItem) => {
     totalQuantity += cartItem.quantity;
   })
   return (
@@ -12,7 +12,7 @@ export function Header({cart}) {
 
       <div className="header">
         <div className="left-section">
-          <Link  to="/" className="header-link">
+          <Link to="/" className="header-link">
             <img className="logo"
               src="images/logo-white.png" />
             <img className="mobile-logo"
@@ -21,20 +21,26 @@ export function Header({cart}) {
         </div>
 
         <div className="middle-section">
-          <input className="search-bar" type="text" placeholder="Search" />
+          <input
+            value={value}
+            onChange={searchItems}
+            onKeyDown={handelkeyDown}
+            className="search-bar"
+            type="text"
+            placeholder="Search" />
 
-          <button className="search-button">
+          <button className="search-button" type="button" onClick={onSearchClick}>
             <img className="search-icon" src="images/icons/search-icon.png" />
           </button>
         </div>
 
         <div className="right-section">
-          <Link className="orders-link header-link"  to="/orders">
+          <Link className="orders-link header-link" to="/orders">
 
             <span className="orders-text">Orders</span>
           </Link>
 
-          <Link className="cart-link header-link"  to="/checkout">
+          <Link className="cart-link header-link" to="/checkout">
             <img className="cart-icon" src="images/icons/cart-icon.png" />
             <div className="cart-quantity">{totalQuantity}</div>
             <div className="cart-text">Cart</div>
