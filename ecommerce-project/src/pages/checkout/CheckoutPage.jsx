@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import axios from 'axios'
 import dayjs from 'dayjs'
 import { CheckoutPageHeader } from './CheckoutPageHeader'
-import { formatMoney } from '../utils/money'
-import './styles/checkout/checkout.css'
+import { formatMoney } from '../../utils/money'
+import '../styles/checkout/checkout.css'
 export function CheckoutPage({ cart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState(null);

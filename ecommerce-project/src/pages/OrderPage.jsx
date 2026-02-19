@@ -4,6 +4,7 @@ import dayjs from 'dayjs'
 import { formatMoney } from '../utils/money'
 import { Header } from './Header'
 import './styles/OrdersPage.css'
+import { Link } from 'react-router'
 
 function formatDate(date) {
   return (
@@ -75,11 +76,11 @@ export function OrdersPage({ cart }) {
                         </div>
 
                         <div className="product-actions">
-                          <a href="/tracking">
+                          <Link to="/tracking">
                             <button className="track-package-button button-secondary">
                               Track package
                             </button>
-                          </a>
+                          </Link>
                         </div>
                       </Fragment>
                     );

@@ -1,16 +1,10 @@
-import { useState, useEffect } from 'react';
-// import { products } from '../../../ecommerce-project-main/data/products';
-import { formatMoney } from '../utils/money';
-import axios from 'axios'
 
-export function HomePageProducts() {
-  const [products, setProducts] = useState([]); 
-  useEffect(() => {
-    axios.get('/api/products/')
-      .then((response) => {
-        setProducts(response.data)
-      })
-  }, [])
+// import { products } from '../../../ecommerce-project-main/data/products';
+import { formatMoney } from '../../utils/money';
+
+
+export function HomePageProducts({products}) {
+  
   return (
     products.map((product) => {
       return (
