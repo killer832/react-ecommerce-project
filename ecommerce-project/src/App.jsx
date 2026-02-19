@@ -1,18 +1,19 @@
 // import './App.css'x
 import { HomePage } from './pages/home/HomePage'
 import { CheckoutPage } from './pages/checkout/CheckoutPage'
-import { OrdersPage } from './pages/OrderPage'
 import { TrackingPage } from './pages/TrackingPage'
 import { Routes, Route } from 'react-router'
 import { useState, useEffect } from 'react';
 import axios from 'axios'
+import { OrdersPage } from './pages/orders/OrderPage';
 function App() {
   const [cart, setcart] = useState([]);
   useEffect(() => {
-    axios.get('/api/cart-items?expand=product')
-      .then((response) => {
-        setcart(response.data)
-      })
+    const getCartData = async () => {
+      const response = await axios.get('/api/cart-items?expand=product')
+      setcart(response.data)
+    }
+    getCartData()
   }, [])
 
   return (
