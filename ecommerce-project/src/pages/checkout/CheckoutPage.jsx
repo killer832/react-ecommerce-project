@@ -6,7 +6,8 @@ import { formatMoney } from '../../utils/money'
 import '../styles/checkout/checkout.css'
 import { PaymentSummaryPage } from './paymentSummery';
 import { DeliveryOptions } from './deliveryOptions';
-export function CheckoutPage({ cart }) {
+
+export function CheckoutPage({ cart, loadCart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState(null);
   useEffect(() => {
@@ -14,14 +15,15 @@ export function CheckoutPage({ cart }) {
       const response = await axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
       setDeliveryOptions(response.data);
     }
-
+    getDeliveryOptions();
+  }, [])
+  useEffect(() => {
     const getPaymentSummeryData = async () => {
       const response = await axios.get('/api/payment-summary')
       setPaymentSummary(response.data)
     }
-    getDeliveryOptions();
     getPaymentSummeryData();
-  }, [])
+  }, [cart])
   return (
     <>
       <title>Checkout</title>
@@ -66,8 +68,7 @@ export function CheckoutPage({ cart }) {
                         </span>
                       </div>
                     </div>
-
-                    <DeliveryOptions deliveryOptions={deliveryOptions} cartItem={cartItem} />
+                    <DeliveryOptions deliveryOptions={deliveryOptions} cartItem={cartItem} loadCart={loadCart} />
                   </div>
                 </div>
               )
