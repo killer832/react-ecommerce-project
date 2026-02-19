@@ -20,7 +20,7 @@ export function Product({ loadCart, product }) {
   }
 
   return (
-    <div key={product.id} className="product-container">
+    <div className="product-container">
       <div className="product-image-container">
         <img className="product-image"
           src={product.image} />

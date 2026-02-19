@@ -14,7 +14,7 @@ function App() {
     }
   useEffect(() => {
     loadCart()
-  }, [])
+  },[])
 
   return (
     <>

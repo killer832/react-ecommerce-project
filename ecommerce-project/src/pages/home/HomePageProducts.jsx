@@ -9,7 +9,7 @@ export function HomePageProducts({ products, loadCart }) {
   return (
     products.map((product) => {
       return (
-        <Product  loadCart={loadCart} product={product}/>
+        <Product  key={product.id}  loadCart={loadCart} product={product}/>
       )
     })
   )
