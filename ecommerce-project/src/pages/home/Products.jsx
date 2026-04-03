@@ -4,6 +4,8 @@ import { useState } from "react";
 
 export function Product({ loadCart, product }) {
 
+  const [showAddedMessage,setShowAddedMessage] = useState(false)
+
   const [quantity, setQuantity] = useState(1)
 
   const addToCart = async () => {
@@ -11,8 +13,13 @@ export function Product({ loadCart, product }) {
       productId: product.id,
       quantity
     })
+    setShowAddedMessage(true)
     await loadCart()
   }
+
+  setTimeout(() => {
+    setShowAddedMessage(false)
+  }, 2000);
 
   const selectQuantity = (event) => {
     const quantitySelected = Number(event.target.value);
@@ -59,7 +66,9 @@ export function Product({ loadCart, product }) {
 
       <div className="product-spacer"></div>
 
-      <div className="added-to-cart">
+      <div className="added-to-cart"
+      style={{opacity:showAddedMessage ? 1 :0}}
+      >
         <img src="images/icons/checkmark.png" />
         Added
       </div>
